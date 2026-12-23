@@ -462,7 +462,9 @@ public class StartHomePageObject : PageObject
 			var deadline = DateTime.UtcNow.AddSeconds(10);
 			while (DateTime.UtcNow < deadline)
 			{
-				var button = TryFindAutomationId(AutomationIds.StartHome.TestSimulateWebSocketConnectedButton);
+				// The disconnect seam sets IsServerConnectionLost=true; the connected
+				// seam navigates to DTAC and never shows the reconnect button.
+				var button = TryFindAutomationId(AutomationIds.StartHome.TestSimulateWebSocketDisconnectButton);
 				if (button is not null)
 				{
 					button.Click();
