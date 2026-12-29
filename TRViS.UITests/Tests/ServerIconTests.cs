@@ -36,6 +36,15 @@ public class ServerIconTests : BaseUITest
 			Thread.Sleep(300);
 		}
 
+		// The session is shared across fixtures, so the Select File dialog may
+		// also still be open.
+		var selectFile = new SelectFileDialogPageObject(Driver);
+		if (selectFile.PollDisplayed(AutomationIds.SelectFile.Title, timeoutSeconds: 1))
+		{
+			selectFile.Close();
+			Thread.Sleep(300);
+		}
+
 		if (!_startHomePage.PollDisplayed(AutomationIds.StartHome.Title, timeoutSeconds: 3))
 		{
 			new AppShellPage(Driver).NavigateToHome();
