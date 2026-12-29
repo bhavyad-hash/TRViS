@@ -171,7 +171,10 @@ public abstract class BaseUITest
 	{
 		// Reset fixture-scope cascade state so each fixture's pass/fail
 		// chain is independent of the previous fixture's outcome.
-		_priorTestFailedInFixture = false;
+		// The assembly-wide session outlives fixtures, so a failure in one
+		// fixture's last test must still restart the app for the next one.
+		if (!GlobalSessionActive)
+			_priorTestFailedInFixture = false;
 		_currentTestName = null;
 
 		// Read platform first so EffectiveSharedSession / GlobalSessionActive
@@ -289,6 +292,7 @@ public abstract class BaseUITest
 		// equivalence).
 		TryExecuteScript("mobile: clearApp",
 			new Dictionary<string, object> { { "appId", AppPackage } });
+		PrivacyAcceptedInCurrentSession = false;
 
 		// Activate (launch the cleared app via its launcher activity).
 		Driver.ExecuteScript("mobile: activateApp",

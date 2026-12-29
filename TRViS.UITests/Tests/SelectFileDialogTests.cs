@@ -237,6 +237,8 @@ public class SelectFileDialogTests : BaseUITest
 		Thread.Sleep(300);
 
 		var dialog = _startHomePage.OpenSelectFileDialog();
+		Assert.That(dialog.IsFileListVisible(), Is.True,
+			"Seeded fixtures should switch the dialog to the file-list state.");
 		Assume.That(dialog.IsFolderItemVisible(StartHomePageObject.SeededSubFolderName), Is.True);
 
 		dialog.TapFolderItem(StartHomePageObject.SeededSubFolderName);
